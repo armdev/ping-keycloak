@@ -1,0 +1,33 @@
+http://localhost:8080/realms/master/.well-known/openid-configuration
+
+http://localhost:8080/realms/forex/.well-known/openid-configuration
+
+
+client id and secret-ov
+http://localhost:8080/realms/forex/protocol/openid-connect/token
+
+client id 
+
+mobile
+
+secret
+
+OEF6jmJijTQwVUX02xxA0VraGqVcJsCM
+
+
+curl -X POST "http://localhost:8080/realms/forex/protocol/openid-connect/token" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "grant_type=client_credentials" \
+  -d "client_id=mobile" \
+  -d "client_secret=OEF6jmJijTQwVUX02xxA0VraGqVcJsCM"
+
+
+response
+
+{"access_token":"eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJxclFYdGJwLUdtWXFPS2NSakRZZW83UGVHbmtraGNtZzdFSUpLSU92a2djIn0.eyJleHAiOjE3NjA5ODY3NDEsImlhdCI6MTc2MDk4NjQ0MSwianRpIjoidHJydGNjOjI2NDkxMGQ5LTkyOTMtNDA0Yi05ZWJlLTc3Y2RhOGU1ZDQ0YSIsImlzcyI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC9yZWFsbXMvZm9yZXgiLCJhdWQiOiJhY2NvdW50Iiwic3ViIjoiOGI1NWNlOTktMGUyOS00NTZkLWFkMzYtODMwOWUwOWI4MTJiIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoibW9iaWxlIiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyIvKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJ1bWFfYXV0aG9yaXphdGlvbiIsImRlZmF1bHQtcm9sZXMtZm9yZXgiXX0sInJlc291cmNlX2FjY2VzcyI6eyJtb2JpbGUiOnsicm9sZXMiOlsidW1hX3Byb3RlY3Rpb24iXX0sImFjY291bnQiOnsicm9sZXMiOlsibWFuYWdlLWFjY291bnQiLCJtYW5hZ2UtYWNjb3VudC1saW5rcyIsInZpZXctcHJvZmlsZSJdfX0sInNjb3BlIjoicHJvZmlsZSBlbWFpbCIsImNsaWVudEhvc3QiOiIxNzIuMTguMC4xIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwcmVmZXJyZWRfdXNlcm5hbWUiOiJzZXJ2aWNlLWFjY291bnQtbW9iaWxlIiwiY2xpZW50QWRkcmVzcyI6IjE3Mi4xOC4wLjEiLCJjbGllbnRfaWQiOiJtb2JpbGUifQ.a6tmfgrSeBe11rFhK2c-bTAYkydoiA8A3YPha6Crn7QyP5aaSEqqsuwFvsz3ijEqDgRjoZYEM4QR9_Z_yvZ7KHDQ9pBA9vi70nCvv5KbBNF3IJULQphTLDUrEfLZlsP6t72elubwl6w5eGk7U0ykzAQzLQPCHQiNc94VJKhNy-wRlxF8NusuuTqqkL_JqjSNUw8R45zLlzod0bVpXpSKOtYiWq7Uh8DqEcq-pWDVvl_gxacHpwWQHwHqLcVnMU6J5FzUXsl_yQeW782z7j56ZXTC8MpLFRfnQvmGPVadetNc-C1ZYBwnGgacvP4J9v0FkbTpDT-G2pXfc3IAofDV8A","expires_in":300,"refresh_expires_in":0,"token_type":"Bearer","not-before-policy":0,"scope":"profile email"}
+
+
+
+
+curl -H "Authorization: Bearer <access_token>" http://localhost:8081/api/v1/secure-endpoint
+

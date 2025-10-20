@@ -1,0 +1,33 @@
+services:
+  postgresql:
+    image: bitnamilegacy/postgresql:17.6.0
+    container_name: postgresql
+    ports:
+      - '5432:5432'
+    environment:
+      - POSTGRESQL_USERNAME=postgres
+      - POSTGRESQL_PASSWORD=PkAX16o639vwj5u
+      - POSTGRESQL_DATABASE=keycloak
+      - ALLOW_EMPTY_PASSWORD=yes
+    volumes:
+      - 'postgresql_data17:/bitnami/postgresql'
+      
+  keycloak:
+    image: bitnamilegacy/keycloak:26.3.1
+    container_name: keycloak
+    depends_on:
+      - postgresql
+    ports:
+      - "8080:8080"
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=bitnami123
+      - KC_DB_URL=jdbc:postgresql://postgresql:5432/keycloak
+      - KC_DB_USERNAME=postgres
+      - KC_DB_PASSWORD=PkAX16o639vwj5u
+      - KC_CACHE=local
+
+volumes:
+  postgresql_data17:
+    driver: local
